@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# (Re)start Twenty CRM (Daisolar) in tmux session "twenty", in place, and return. Run by
+# ~/c/server/after-reboot.sh at boot. Public at daisolar-crm.chiq.me through the
+# macmini-production tunnel: Caddy :3070 -> server :3071 (routes.yml in ~/c/server).
+# Built from source without Docker by ../twenty-build.sh; this mirrors
+# packages/twenty-docker/twenty/entrypoint.sh. Config is packages/twenty-server/.env.
+set -euo pipefail
+APP_DIR="$(cd "$(dirname "$0")" && pwd)/packages/twenty-server"
+cd "$APP_DIR"
+# shellcheck disable=SC2034 # read by serve-in-place.sh
+SESSION=twenty
+# shellcheck source=/dev/null
+. "$HOME/c/server/serve-in-place.sh"
+
+# Twenty needs Node 24; Homebrew's default node is newer. Panes inherit this PATH.
+export PATH="/opt/homebrew/opt/node@24/bin:$PATH"
+PSQL=/opt/homebrew/opt/postgresql@18/bin/psql
+export NODE_PORT=3071 NODE_ENV=production
+
+if [ ! -f dist/main.js ] || [ ! -d dist/front ]; then
+  echo "ERROR: no build; run ~/c/third-parties/twenty-build.sh first." >&2
+  exit 1
+fi
+
+if [ "$($PSQL -d daisolar_crm -tAc "select exists (select 1 from information_schema.schemata where schema_name = 'core')")" = "f" ]; then
+  echo "==> Empty database, initializing"
+  yarn database:init:prod
+fi
+yarn command:prod cache:flush || echo "WARN: cache flush failed, continuing"
+yarn command:prod upgrade || echo "WARN: upgrade finished with errors, check the logs"
+yarn command:prod cache:flush || echo "WARN: cache flush failed, continuing"
+yarn command:prod cron:register:all || echo "WARN: cron registration failed, continuing"
+
+# Trade CPU for RAM: lite mode skips V8's optimizing JITs; the caps make GC run early.
+NODE_FLAGS="--lite-mode --max-old-space-size=1024 --max-semi-space-size=2"
+# The queue worker runs inside the server (fork patch, app.module.ts), so the app loads once;
+# drop the worker pane earlier versions of this script started.
+old_worker=$(pane_for worker)
+[ -z "$old_worker" ] || tmux kill-pane -t "$old_worker"
+serve_pane server 3071 "env NODE_PORT=3071 NODE_ENV=production IS_IN_PROCESS_WORKER_ENABLED=true node $NODE_FLAGS dist/main" /healthz
+serve_attach
