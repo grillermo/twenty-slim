@@ -12,8 +12,11 @@ SESSION=twenty
 # shellcheck source=/dev/null
 . "$HOME/c/server/serve-in-place.sh"
 
-# Twenty needs Node 24; Homebrew's default node is newer. Panes inherit this PATH.
-export PATH="/opt/homebrew/opt/node@24/bin:$PATH"
+# Twenty needs Node 24. Homebrew's node@24 aborts against the pinned simdjson, so use
+# nvm's. Panes inherit this PATH.
+NODE24_BIN=$(command ls -d "$HOME"/.nvm/versions/node/v24.*/bin 2>/dev/null | sort -V | tail -1)
+[ -n "$NODE24_BIN" ] || { echo "ERROR: no Node 24; run: nvm install 24" >&2; exit 1; }
+export PATH="$NODE24_BIN:$PATH"
 PSQL=/opt/homebrew/opt/postgresql@18/bin/psql
 export NODE_PORT=3071 NODE_ENV=production
 
