@@ -4,7 +4,7 @@
 # macmini-production tunnel: Caddy :3070 -> wake wrapper :3072 -> server :3071 (routes.yml in
 # ~/c/server). The wrapper (wake/, twenty-wake) starts the server when a request comes in, holds
 # requests in a queue until it answers, and stops it after 45 minutes without use to free its RAM.
-# Built from source without Docker by ../twenty-build.sh; this mirrors
+# Built from source without Docker by ./twenty-build.sh (untracked); this mirrors
 # packages/twenty-docker/twenty/entrypoint.sh. Config is packages/twenty-server/.env.
 set -euo pipefail
 APP_DIR="$(cd "$(dirname "$0")" && pwd)/packages/twenty-server"
@@ -23,7 +23,7 @@ PSQL=/opt/homebrew/opt/postgresql@18/bin/psql
 export NODE_PORT=3071 NODE_ENV=production
 
 if [ ! -f dist/main.js ] || [ ! -d dist/front ]; then
-  echo "ERROR: no build; run ~/c/third-parties/twenty-build.sh first." >&2
+  echo "ERROR: no build; run ~/c/twenty/twenty-build.sh first." >&2
   exit 1
 fi
 
