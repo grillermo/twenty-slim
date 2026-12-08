@@ -29,12 +29,12 @@ fi
 
 if [ "$($PSQL -d daisolar_crm -tAc "select exists (select 1 from information_schema.schemata where schema_name = 'core')")" = "f" ]; then
   echo "==> Empty database, initializing"
-  yarn database:init:prod
+  pnpm database:init:prod
 fi
-yarn command:prod cache:flush || echo "WARN: cache flush failed, continuing"
-yarn command:prod upgrade || echo "WARN: upgrade finished with errors, check the logs"
-yarn command:prod cache:flush || echo "WARN: cache flush failed, continuing"
-yarn command:prod cron:register:all || echo "WARN: cron registration failed, continuing"
+pnpm command:prod cache:flush || echo "WARN: cache flush failed, continuing"
+pnpm command:prod upgrade || echo "WARN: upgrade finished with errors, check the logs"
+pnpm command:prod cache:flush || echo "WARN: cache flush failed, continuing"
+pnpm command:prod cron:register:all || echo "WARN: cron registration failed, continuing"
 
 # Build before touching the running pane, so a broken build leaves the old wrapper up.
 echo "==> Building the wake wrapper"

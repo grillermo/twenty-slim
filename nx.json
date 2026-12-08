@@ -1,4 +1,5 @@
 {
+  "cli": { "packageManager": "pnpm" },
   "workspaceLayout": {
     "appsDir": "packages",
     "libsDir": "packages"

@@ -57,7 +57,7 @@
     "@nestjs/config": "^4.0.4",
     "@nestjs/core": "^11.2.6",
     "@nestjs/event-emitter": "2.1.0",
-    "@nestjs/graphql": "patch:@nestjs/graphql@npm%3A13.4.5#~/.yarn/patches/@nestjs-graphql-npm-13.4.5-2bf8ea7c63.patch",
+    "@nestjs/graphql": "13.4.5",
     "@nestjs/jwt": "11.0.1",
     "@nestjs/passport": "11.0.5",
     "@nestjs/platform-express": "11.2.6",
@@ -166,7 +166,7 @@
     "tsconfig-paths": "^4.2.0",
     "tsdav": "^2.2.1",
     "type-fest": "4.10.1",
-    "typeorm": "patch:typeorm@0.3.31#./patches/typeorm+0.3.31.patch",
+    "typeorm": "0.3.31",
     "unzipper": "^0.12.3",
     "uuid": "^11.1.1",
     "zod": "^4.1.11"
