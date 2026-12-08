@@ -2,7 +2,7 @@
 created: 2026-12-08T19:09:13Z
 branch: main
 trigger: manual
-restored: false
+restored: true
 topic: macmini-single-node-version
 ---
 
@@ -55,3 +55,12 @@ Save disk on the macmini (and the immunemac) by running a single Node (pinned LT
 ## Open Questions
 - Do the immunemac's dev projects get the same Node 24 / pnpm 11 alignment, and when?
 - Should ~/.yarn/berry/cache (4.3 GB, only read at install time) be cleared now that only cal.diy uses Yarn?
+
+## Update (2026-12-08, later session)
+Steps 1-4 done on the macmini, step 5 (immunemac) not started.
+- Every app runs nvm Node 24.22.2: `~/c/server/serve-in-place.sh` puts it first on PATH (commit 90a7326); blog and yosubee serve set it themselves. nvm default alias is 24; ~/.zshrc adds the v24 bin to PATH.
+- Converted to pnpm 11 (committed on the macmini): readability (bun -> node + vitest), torlink (fork; package-lock removed, FORK.md says how to cherry-pick), yosubee, auto-email-classifier, blog_grillermo_com/astro. pnpm 11 needs `allowBuilds` in pnpm-workspace.yaml for packages with install scripts.
+- Homebrew node, node@24, yarn, context7-mcp, pi-coding-agent, sentry-wizard and brew's global bun/pnpm/gemini removed; context7-mcp, pi, sentry-wizard, gemini and yarn 1 (for cal.diy's yarnPath) reinstalled as npm globals under nvm 24.
+- Deleted: cal.diy-venn worktree (branch kept), node_modules of open-webui-react-native and comunidad-antesis-staging, ~/.yarn/berry/cache, ~/.npm, ~/Library/Caches/pnpm, pnpm store v10, ~/.bun/install/cache. df: 105 -> 123 GiB free.
+- Left as is: music-upkeep's vendored navidrome-ui (npm ci, npm ships with Node), virtual-artifact-renderer (fork, own bun in .tools), nvm v22 (claudio/serve pins it), ~/Library/LaunchAgents/services.plist PATH (no nvm entry; serve scripts set their own).
+- Open: open-webui-react-native has 4 commits on no remote (main ahead of origin); repo kept until the user decides.
