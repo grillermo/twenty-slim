@@ -64,3 +64,9 @@ Steps 1-4 done on the macmini, step 5 (immunemac) not started.
 - Deleted: cal.diy-venn worktree (branch kept), node_modules of open-webui-react-native and comunidad-antesis-staging, ~/.yarn/berry/cache, ~/.npm, ~/Library/Caches/pnpm, pnpm store v10, ~/.bun/install/cache. df: 105 -> 123 GiB free.
 - Left as is: music-upkeep's vendored navidrome-ui (npm ci, npm ships with Node), virtual-artifact-renderer (fork, own bun in .tools), nvm v22 (claudio/serve pins it), ~/Library/LaunchAgents/services.plist PATH (no nvm entry; serve scripts set their own).
 - Open: open-webui-react-native has 4 commits on no remote (main ahead of origin); repo kept until the user decides.
+
+## Update (2026-12-08, immunemac)
+- nvm Node 24.22.2 is the only Node: Homebrew node, mongosh and brew's globals removed; nvm 20.18.1, 20.19.6, 22.12.0, 22.18.0, 25.2.1 uninstalled. Globals (pnpm 11, bun, tsc, typescript-language-server, pm2, kapso, claude-auto-retry, mongosh) reinstalled under Node 24.
+- `~/.local/bin` holds symlinks (node, npm, npx, pnpm, ...) to the v24.22.2 bin, because running Claude sessions captured a PATH with ~/.local/bin but no nvm. They point at an exact version: update them after `nvm install` of a newer 24.x.
+- macmini nvm Node 22 removed too; claudio moved to Node 24 (.nvmrc committed; serve is excluded per machine, edited on both).
+- Freed on the immunemac: 37 -> 55 GiB free (pnpm store prune, old nvm versions, build outputs, DerivedData, DeviceSupport, iPhone 16e simulator erased, Qwen3-ASR HF model).
