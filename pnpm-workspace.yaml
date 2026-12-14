@@ -73,6 +73,9 @@ overrides:
   "nx>brace-expansion": "5.0.12"
   "@verdaccio/hooks>handlebars": "4.7.10"
   "yeoman-generator>simple-git": "4.0.2"
+  "multer": "2.5.0"
+  "ws@7.5.11": "7.5.15"
+  "ws@8.21.3": "8.23.2"
 
 # Yarn ran with enableScripts: false; these ship prebuilt binaries, so keep their install scripts off.
 allowBuilds:
